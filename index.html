@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to your Journal</title>
+  <!-- Google Fonts: Cormorant Garamond (Serif) & Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          keyframes: {
+            fairyFloat: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(-2deg)' },
+              '50%': { transform: 'translateY(-16px) rotate(2.5deg)' },
+            },
+            fairyEntrance: {
+              '0%': { opacity: '0', transform: 'translateY(-55px) scale(0.72)' },
+              '100%': { opacity: '1', transform: 'translateY(0px) scale(1)' },
+            },
+            twinkle: {
+              '0%, 100%': { opacity: '0.25', transform: 'scale(0.8)' },
+              '50%': { opacity: '1', transform: 'scale(1.35)' },
+            },
+            wingFlutter: {
+              '0%, 100%': { transform: 'scaleX(1) rotate(0deg)' },
+              '50%': { transform: 'scaleX(0.72) rotate(3deg)' },
+            },
+            haloPulse: {
+              '0%, 100%': { opacity: '0.45', transform: 'scale(0.96)' },
+              '50%': { opacity: '0.8', transform: 'scale(1.06)' },
+            }
+          },
+          animation: {
+            'fairy-float': 'fairyFloat 4.2s ease-in-out infinite',
+            'fairy-enter': 'fairyEntrance 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+            'twinkle-slow': 'twinkle 3.2s ease-in-out infinite',
+            'twinkle-fast': 'twinkle 1.9s ease-in-out infinite',
+            'wing': 'wingFlutter 0.45s ease-in-out infinite',
+            'halo': 'haloPulse 3.6s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body
+  class="min-h-screen w-full bg-gradient-to-b from-[#6f579d] via-[#9e84cc] to-[#cfaee8] text-[#3d1f6d] font-sans antialiased selection:bg-purple-200 selection:text-purple-900 overflow-x-hidden">
+
+  <!-- Full-Viewport Responsive Stage (Mobile compact, Desktop full-bleed) -->
+  <main
+    class="relative w-full min-h-[100dvh] md:h-screen overflow-hidden flex flex-col bg-gradient-to-b from-[#6f579d] via-[#9e84cc] to-[#cfaee8]">
+
+    <!-- ========================================== -->
+    <!-- SCREEN 1: WELCOME & CURTAINS + FAIRY       -->
+    <!-- ========================================== -->
+    <section id="screen-welcome"
+      class="relative w-full min-h-[100dvh] md:h-full flex flex-col items-center justify-between overflow-hidden">
+
+      <!-- Top Spotlight Beam -->
+      <div
+        class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[380px] md:w-[780px] h-[540px] md:h-[680px] bg-[radial-gradient(ellipse_at_top,rgba(255,238,218,0.48)_0%,rgba(220,185,255,0.14)_55%,transparent_80%)]">
+      </div>
+
+      <!-- Floor Glow & Reflection -->
+      <div
+        class="pointer-events-none absolute bottom-0 inset-x-0 h-[170px] md:h-[210px] bg-gradient-to-t from-[#9673c4] via-[#d7b8f3]/75 to-transparent">
+      </div>
+      <div
+        class="pointer-events-none absolute bottom-[52px] md:bottom-[68px] left-1/2 -translate-x-1/2 w-[280px] md:w-[560px] h-[48px] rounded-full bg-[#ffe8d6]/60 blur-xl">
+      </div>
+
+      <!-- Magical Sparkles Layer (Populated by JS) -->
+      <div id="sparkles-container" class="pointer-events-none absolute inset-0 z-10"></div>
+
+      <!-- Top Swag Valance Drape -->
+      <div class="pointer-events-none absolute top-0 inset-x-0 h-20 md:h-24 z-20 flex justify-between opacity-95">
+        <div
+          class="w-1/2 h-16 md:h-20 bg-gradient-to-b from-[#694c9c] to-[#9878cc] rounded-br-[100%] shadow-md border-b border-white/15">
+        </div>
+        <div
+          class="w-1/2 h-16 md:h-20 bg-gradient-to-b from-[#694c9c] to-[#9878cc] rounded-bl-[100%] shadow-md border-b border-white/15">
+        </div>
+      </div>
+
+      <!-- LEFT CURTAIN -->
+      <div id="curtain-left"
+        class="pointer-events-none absolute top-0 left-0 w-[52%] md:w-[32%] h-[93%] md:h-[94%] z-30 transition-transform duration-[1800ms] ease-[cubic-bezier(0.25,1,0.35,1)] translate-x-0">
+        <div
+          class="w-full h-full bg-[repeating-linear-gradient(90deg,#7c5db0_0px,#a586d6_20px,#6c4d9e_40px,#9b7bcf_60px)] rounded-br-[70px] md:rounded-br-[110px] shadow-[14px_0_36px_rgba(45,22,82,0.45)] border-r border-white/25 relative">
+          <div
+            class="absolute inset-0 bg-gradient-to-b from-white/15 via-transparent to-purple-950/30 rounded-br-[70px] md:rounded-br-[110px]">
+          </div>
+          <div
+            class="absolute top-[36%] left-0 w-7 md:w-10 h-3.5 bg-gradient-to-r from-[#d6bef8] to-[#8c6bc2] rounded-r-full shadow">
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT CURTAIN -->
+      <div id="curtain-right"
+        class="pointer-events-none absolute top-0 right-0 w-[52%] md:w-[32%] h-[93%] md:h-[94%] z-30 transition-transform duration-[1800ms] ease-[cubic-bezier(0.25,1,0.35,1)] translate-x-0">
+        <div
+          class="w-full h-full bg-[repeating-linear-gradient(90deg,#9b7bcf_0px,#6c4d9e_20px,#a586d6_40px,#7c5db0_60px)] rounded-bl-[70px] md:rounded-bl-[110px] shadow-[-14px_0_36px_rgba(45,22,82,0.45)] border-l border-white/25 relative">
+          <div
+            class="absolute inset-0 bg-gradient-to-b from-white/15 via-transparent to-purple-950/30 rounded-bl-[70px] md:rounded-bl-[110px]">
+          </div>
+          <div
+            class="absolute top-[36%] right-0 w-7 md:w-10 h-3.5 bg-gradient-to-l from-[#d6bef8] to-[#8c6bc2] rounded-l-full shadow">
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTER CONTENT (Prettier Fairy + Title + Button) -->
+      <div id="welcome-content"
+        class="relative z-20 flex flex-col items-center justify-between min-h-[100dvh] md:h-full w-full max-w-4xl mx-auto pt-20 md:pt-20 pb-20 md:pb-20 px-6 opacity-0 transition-opacity duration-1000">
+
+        <!-- Glowing Fairy & Stardust Arc -->
+        <div class="relative w-full h-[240px] md:h-[280px] flex items-center justify-center">
+          <!-- Soft Warm-Lavender Aura -->
+          <div
+            class="absolute w-48 h-48 md:w-64 md:h-64 rounded-full bg-[radial-gradient(circle,rgba(255,244,224,0.65)_0%,rgba(235,198,255,0.22)_55%,transparent_75%)] blur-xl animate-halo">
+          </div>
+
+          <!-- Fairy SVG Illustration -->
+          <div id="fairy-wrapper" class="relative animate-fairy-float drop-shadow-[0_0_22px_rgba(255,245,230,0.95)]">
+            <svg class="w-[148px] h-[165px] md:w-[185px] md:h-[205px] overflow-visible" viewBox="0 0 180 190"
+              fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="fairyBodyGrad" cx="45%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="55%" stop-color="#FFF0E4" />
+                  <stop offset="100%" stop-color="#E7C8FF" stop-opacity="0.85" />
+                </radialGradient>
+                <linearGradient id="wingOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+                  <stop offset="55%" stop-color="#F6E2FF" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#D7B2FF" stop-opacity="0.22" />
+                </linearGradient>
+                <linearGradient id="wingInner" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFF7EC" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#E4C4FF" stop-opacity="0.25" />
+                </linearGradient>
+                <linearGradient id="wandTrail" x1="0%" y1="0%" x2="100%" y2="30%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+                  <stop offset="65%" stop-color="#FFF3DC" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1" />
+                </linearGradient>
+              </defs>
+
+              <!-- Delicate Stardust Arc from Wand -->
+              <path d="M128 84 Q152 74 166 56" stroke="url(#wandTrail)" stroke-width="2" stroke-linecap="round"
+                stroke-dasharray="2 5" />
+              <path d="M128 84 Q146 92 162 88" stroke="url(#wandTrail)" stroke-width="1.5" stroke-linecap="round"
+                stroke-dasharray="1.5 6" />
+
+              <!-- Left & Right Layered Wings -->
+              <g class="origin-[86px_74px] animate-wing">
+                <!-- Upper Left Wing -->
+                <path d="M83 70 C52 26, 16 16, 22 46 C27 68, 60 76, 81 76 Z" fill="url(#wingOuter)" stroke="#FFF9F2"
+                  stroke-width="1.2" />
+                <path d="M81 73 C60 48, 36 38, 28 45" stroke="#FFFFFF" stroke-width="0.7" stroke-opacity="0.65" />
+                <!-- Crown Wing -->
+                <path d="M85 66 C68 18, 46 6, 48 32 C50 52, 70 64, 83 69 Z" fill="url(#wingInner)" stroke="#FFF9F2"
+                  stroke-width="1.1" />
+                <!-- Lower Left Wing -->
+                <path d="M81 79 C54 82, 34 102, 48 112 C62 120, 75 98, 83 84 Z" fill="url(#wingOuter)" stroke="#FFF9F2"
+                  stroke-width="1" />
+                <!-- Subtle Right Wing Peek -->
+                <path d="M90 71 C106 42, 124 38, 121 54 C119 66, 102 74, 91 75 Z" fill="url(#wingInner)"
+                  stroke="#FFF9F2" stroke-width="0.9" />
+              </g>
+
+              <!-- Flowing Hair -->
+              <path d="M98 46 C109 48, 114 62, 108 76 C105 66, 102 58, 96 54 Z" fill="#FFF4E8" opacity="0.85" />
+
+              <!-- Head & Hair Bun -->
+              <circle cx="96" cy="48" r="9.5" fill="url(#fairyBodyGrad)" />
+              <circle cx="103" cy="39" r="4.5" fill="#FFF8F0" />
+              <!-- Delicate Tiara / Sparkle on Head -->
+              <path d="M91 39 L96 34 L101 39" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round"
+                stroke-linejoin="round" />
+
+              <!-- Torso & Graceful Petal Gown -->
+              <path d="M93 58 C88 70, 82 84, 70 98 C82 97, 91 95, 99 100 C98 84, 99 70, 96 58 Z"
+                fill="url(#fairyBodyGrad)" />
+              <!-- Layered Petal Skirt -->
+              <path d="M70 98 L56 116 L77 105 L72 122 L88 106 L98 117 L99 98 Z" fill="#FFF5EA" opacity="0.92" />
+              <path d="M78 100 L74 115 L86 104 L93 113 L92 99 Z" fill="#FFFFFF" opacity="0.7" />
+
+              <!-- Extended Right Arm & Fairy Wand -->
+              <path d="M96 62 Q112 70 127 83" stroke="#FFF9F2" stroke-width="3.4" stroke-linecap="round" />
+              <line x1="125" y1="81" x2="136" y2="71" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" />
+
+              <!-- Left Arm -->
+              <path d="M90 61 Q76 70 67 78" stroke="#FFF9F2" stroke-width="2.8" stroke-linecap="round" />
+
+              <!-- Graceful Legs & Pointed Slippers -->
+              <path d="M80 101 Q67 124 55 146" stroke="#FFF9F2" stroke-width="3.4" stroke-linecap="round" />
+              <path d="M55 146 L48 151" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M89 101 Q84 121 75 136" stroke="#FFF9F2" stroke-width="3" stroke-linecap="round" />
+              <path d="M75 136 L69 140" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+
+              <!-- Wand Starburst -->
+              <circle cx="138" cy="69" r="4" fill="#FFFFFF" />
+              <path d="M138 56 V82 M125 69 H151 M130 61 L146 77 M146 61 L130 77" stroke="#FFFFFF" stroke-width="1.3"
+                stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Exact Welcome Heading -->
+        <div class="text-center -mt-2 md:-mt-4">
+          <h1
+            class="font-serif text-[40px] sm:text-[46px] md:text-[58px] leading-[1.1] font-medium text-[#fbf7ff] tracking-wide drop-shadow-[0_2px_16px_rgba(68,38,118,0.45)]">
+            Welcome to<br />your Journal
+          </h1>
+        </div>
+
+        <!-- Exact CTA Pill Button -->
+        <button id="btn-start-create" type="button"
+          class="group relative flex items-center justify-center gap-3 px-8 md:px-10 py-3.5 md:py-4 rounded-full bg-gradient-to-r from-[#f5ebff] via-[#fcf8ff] to-[#f1e3ff] text-[#4b2e7a] font-medium text-[15px] md:text-[16px] shadow-[0_10px_28px_rgba(74,42,126,0.35),inset_0_1px_1px_rgba(255,255,255,0.9)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-200 cursor-pointer">
+          <span>Create Your Page</span>
+          <svg class="w-4 h-4 text-[#5e3d94] transition-transform duration-200 group-hover:translate-x-1" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- SCREEN 2: CREATE YOUR PAGE                 -->
+    <!-- ========================================== -->
+    <section id="screen-create"
+      class="hidden w-full min-h-[100dvh] md:h-full flex flex-col pt-6 md:pt-8 px-3 md:px-10 pb-0">
+
+      <!-- Inner Rounded Pastel Sheet (Full-width responsive on desktop) -->
+      <div
+        class="relative w-full max-w-3xl mx-auto flex-1 rounded-t-[32px] md:rounded-t-[40px] bg-gradient-to-b from-[#d8c4f4] via-[#e4d3fa] to-[#f5e7fd] shadow-[0_-10px_35px_rgba(55,30,98,0.25)] border-t border-x border-white/60 px-6 md:px-12 pt-6 md:pt-8 pb-10 flex flex-col overflow-hidden">
+
+        <!-- Subtle Fairy Sparkles inside Sheet -->
+        <div
+          class="pointer-events-none absolute bottom-16 left-10 w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_#fff] animate-twinkle-slow">
+        </div>
+        <div
+          class="pointer-events-none absolute bottom-36 right-12 w-2 h-2 rounded-full bg-white shadow-[0_0_10px_#fff] animate-twinkle-fast">
+        </div>
+        <div class="pointer-events-none absolute top-48 right-8 w-1 h-1 rounded-full bg-white/90 animate-twinkle-slow">
+        </div>
+
+        <!-- Top Circular Back Button -->
+        <div class="w-full flex items-center">
+          <button id="btn-back-from-create" type="button" aria-label="Go Back"
+            class="w-11 h-11 rounded-full bg-white/35 hover:bg-white/55 active:scale-95 border border-white/60 flex items-center justify-center text-[#4a2b7a] shadow-sm transition-all cursor-pointer">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Exact Heading -->
+        <h2
+          class="mt-8 md:mt-6 text-center font-serif text-[32px] md:text-[40px] font-medium text-[#3d1f6d] tracking-tight">
+          Create Your Page
+        </h2>
+
+        <!-- Page Title Input -->
+        <div class="mt-7 md:mt-8 w-full max-w-xl mx-auto">
+          <input id="input-page-title" type="text" placeholder="Page Title..." autocomplete="off"
+            class="w-full px-5 py-4 rounded-[18px] bg-white/45 focus:bg-white/65 border border-white/75 text-[#3d1f6d] placeholder-[#6c5199]/80 text-[16px] outline-none shadow-[inset_0_2px_6px_rgba(110,75,165,0.06)] focus:ring-2 focus:ring-[#8f6fc4]/50 transition-all" />
+          <p id="title-error" class="hidden mt-2 text-center text-xs font-medium text-[#7c2d6e]">
+            Please enter a page title first ✨
+          </p>
+        </div>
+
+        <!-- Optional Journal Entry Area -->
+        <div class="mt-4 w-full max-w-xl mx-auto">
+          <textarea id="input-page-content" rows="4" placeholder="Write your thoughts here (optional)..."
+            class="w-full px-5 py-3.5 rounded-[18px] bg-white/30 focus:bg-white/55 border border-white/60 text-[#3d1f6d] placeholder-[#6c5199]/65 text-[14px] outline-none resize-none focus:ring-2 focus:ring-[#8f6fc4]/40 transition-all"></textarea>
+        </div>
+
+        <!-- Exact Save Button -->
+        <div class="mt-7 flex justify-center">
+          <button id="btn-save-page" type="button"
+            class="w-[82%] max-w-xs py-3.5 rounded-full bg-gradient-to-r from-[#8b6ec0] via-[#9678cb] to-[#8466ba] hover:from-[#7d60b3] hover:to-[#7758ae] active:scale-[0.98] text-white font-serif text-[19px] tracking-wide shadow-[0_10px_22px_rgba(95,62,148,0.35)] border border-white/25 transition-all cursor-pointer">
+            Save
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- SCREEN 3: MY JOURNAL LIST                  -->
+    <!-- ========================================== -->
+    <section id="screen-journal"
+      class="hidden w-full min-h-[100dvh] md:h-full flex flex-col pt-6 md:pt-8 px-3 md:px-10 pb-0">
+
+      <!-- Inner Rounded Pastel Sheet -->
+      <div
+        class="relative w-full max-w-4xl mx-auto flex-1 rounded-t-[32px] md:rounded-t-[40px] bg-gradient-to-b from-[#dfd0f7] via-[#eadcfb] to-[#f8ecfe] shadow-[0_-10px_35px_rgba(55,30,98,0.25)] border-t border-x border-white/60 px-6 md:px-12 pt-7 md:pt-9 flex flex-col overflow-hidden">
+
+        <!-- Ambient Sparkles -->
+        <div
+          class="pointer-events-none absolute top-1/2 left-1/3 w-2 h-2 rounded-full bg-white shadow-[0_0_12px_#fff] animate-twinkle-slow">
+        </div>
+        <div
+          class="pointer-events-none absolute bottom-28 right-10 w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_#fff] animate-twinkle-fast">
+        </div>
+
+        <!-- Header Row: "My Journal" + Circular "+" Button -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <button id="btn-back-to-welcome" type="button" title="Back to Welcome"
+              class="w-9 h-9 rounded-full bg-white/40 hover:bg-white/70 flex items-center justify-center text-[#4a2b7a] transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <h2 class="font-serif text-[32px] md:text-[38px] font-medium text-[#3d1f6d] tracking-tight">
+              My Journal
+            </h2>
+          </div>
+
+          <!-- Add New Page (+) Button -->
+          <button id="btn-add-new-page" type="button" aria-label="Create New Page"
+            class="w-11 h-11 rounded-full bg-gradient-to-br from-[#8c6dc4] to-[#7454b0] hover:scale-105 active:scale-95 text-white flex items-center justify-center shadow-[0_6px_16px_rgba(104,70,165,0.4)] border border-white/30 transition-all cursor-pointer">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Saved Pages List Container (Single column on phone, 2-col grid on desktop) -->
+        <div id="journal-pages-list"
+          class="mt-6 flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-2 auto-rows-max gap-3.5 md:gap-4 pb-10">
+          <!-- Cards injected dynamically by app.js -->
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- SCREEN 4: VIEW / EDIT SAVED PAGE           -->
+    <!-- ========================================== -->
+    <section id="screen-detail"
+      class="hidden w-full min-h-[100dvh] md:h-full flex flex-col pt-6 md:pt-8 px-3 md:px-10 pb-0">
+      <div
+        class="relative w-full max-w-3xl mx-auto flex-1 rounded-t-[32px] md:rounded-t-[40px] bg-gradient-to-b from-[#dfd0f7] via-[#eadcfb] to-[#f8ecfe] shadow-[0_-10px_35px_rgba(55,30,98,0.25)] border-t border-x border-white/60 px-6 md:px-12 pt-6 md:pt-8 pb-8 flex flex-col overflow-hidden">
+
+        <!-- Top Navigation Row -->
+        <div class="flex items-center justify-between">
+          <button id="btn-back-to-list" type="button" aria-label="Back to My Journal"
+            class="w-11 h-11 rounded-full bg-white/45 hover:bg-white/70 active:scale-95 border border-white/60 flex items-center justify-center text-[#4a2b7a] shadow-sm transition-all cursor-pointer">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <button id="btn-delete-page" type="button"
+            class="px-4 py-1.5 rounded-full bg-white/45 hover:bg-rose-100/80 text-[#6d4c9e] hover:text-rose-700 text-xs font-medium border border-white/60 transition cursor-pointer">
+            Delete Page
+          </button>
+        </div>
+
+        <!-- Page Metadata & Editable Content -->
+        <div class="mt-6 md:mt-7 flex-1 flex flex-col">
+          <span id="detail-timestamp" class="text-xs font-medium text-[#7b60a8]">
+            Today, 10:24 AM
+          </span>
+          <input id="detail-title-input" type="text"
+            class="mt-1 bg-transparent font-serif text-[32px] md:text-[38px] font-medium text-[#3d1f6d] outline-none border-b border-transparent focus:border-[#9678cb] pb-1 transition" />
+          <textarea id="detail-body-input" placeholder="Write your magical memories here..."
+            class="mt-4 flex-1 w-full bg-white/35 rounded-[20px] p-4 md:p-5 border border-white/60 text-[#3d1f6d] placeholder-[#7b60a8]/60 text-[15px] leading-relaxed outline-none resize-none focus:bg-white/55 transition"></textarea>
+
+          <button id="btn-update-page" type="button"
+            class="mt-4 w-full max-w-sm mx-auto py-3 rounded-full bg-gradient-to-r from-[#8b6ec0] to-[#8466ba] text-white font-serif text-[18px] shadow-[0_8px_20px_rgba(95,62,148,0.3)] hover:opacity-95 active:scale-[0.99] transition cursor-pointer">
+            Save Changes
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
